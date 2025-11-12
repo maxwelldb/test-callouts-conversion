@@ -1,0 +1,20 @@
+[id="skipping"]
+= False positive skipping
+
+First block (already has definition list):
+
+[source,terminal]
+----
+$ export CLUSTER_NAME=my-cluster
+----
+
+`export CLUSTER_NAME`:: Replace `my-cluster` with your cluster name.
+
+Second block (HAS CALLOUTS, needs conversion):
+
+[source,terminal]
+----
+$ POLICY_ARN=$(aws iam list-policies) <1>
+----
+<1> Replace with your policy name
+

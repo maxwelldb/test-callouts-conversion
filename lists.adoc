@@ -1,0 +1,16 @@
+[id="lists"]
+= YAML list items
+
+[source,yaml]
+----
+networking:
+  clusterNetwork:
+    - cidr: 10.128.0.0/14 <1>
+    - cidr: 10.132.0.0/14 <2>
+  serviceNetwork:
+    - 172.30.0.0/16 <3>
+----
+<1> The primary pod network CIDR block
+<2> An additional pod network CIDR block
+<3> The service network CIDR block
+
