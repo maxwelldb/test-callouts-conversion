@@ -19,14 +19,17 @@ $ oc create -f <(echo '
 kind: OAuthClient
 apiVersion: oauth.openshift.io/v1
 metadata:
- name: demo <1>
-secret: "..." <2>
+ name: demo
+secret: "..."
 redirectURIs:
- - "http://www.example.com/" <3>
-grantMethod: prompt <4>
+ - "http://www.example.com/"
+grantMethod: prompt
 ')
 ----
-<1> The `name` of the OAuth client is used as the `client_id` parameter when
+
+`name`:: The `name` of the OAuth client is used as the `client_id` parameter when
+
+
 making requests to `<namespace_route>/oauth/authorize` and
 `<namespace_route>/oauth/token`.
 <2> The `secret` is used as the `client_secret` parameter when making requests

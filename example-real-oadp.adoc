@@ -20,7 +20,7 @@ Change the cluster name to match your cluster, and ensure you are logged into th
 +
 [source,terminal]
 ----
-$ export CLUSTER_NAME=my-cluster <1>
+$ export CLUSTER_NAME=my-cluster
   export ROSA_CLUSTER_ID=$(rosa describe cluster -c ${CLUSTER_NAME} --output json | jq -r .id)
   export REGION=$(rosa describe cluster -c ${CLUSTER_NAME} --output json | jq -r .region.id)
   export OIDC_ENDPOINT=$(oc get authentication.config.openshift.io cluster -o jsonpath='{.spec.serviceAccountIssuer}' | sed 's|^https://||')
@@ -32,8 +32,9 @@ $ export CLUSTER_NAME=my-cluster <1>
   echo "Cluster ID: ${ROSA_CLUSTER_ID}, Region: ${REGION}, OIDC Endpoint:
   ${OIDC_ENDPOINT}, AWS Account ID: ${AWS_ACCOUNT_ID}"
 ----
-+
-<1> Replace `my-cluster` with your cluster name.
+
+`export CLUSTER_NAME`:: Replace `my-cluster` with your cluster name.
+
 
 . On the {aws-short} account, create an IAM policy to allow access to {aws-short} S3:
 
@@ -56,7 +57,7 @@ If the policy ARN is not found, the command creates the policy. If the policy AR
 [source,terminal]
 ----
 $ if [[ -z "${POLICY_ARN}" ]]; then
-  cat << EOF > ${SCRATCH}/policy.json <1>
+  cat << EOF > ${SCRATCH}/policy.json
   {
   "Version": "2012-10-17",
   "Statement": [
@@ -100,8 +101,9 @@ EOF
   --output text)
   fi
 ----
-+
-<1> `SCRATCH` is a name for a temporary directory created for the environment variables.
+
+`cat`:: `SCRATCH` is a name for a temporary directory created for the environment variables.
+
 
 .. View the policy ARN by running the following command:
 +
