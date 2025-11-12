@@ -59,12 +59,15 @@ Alternatively, you can limit the role to any service account within the specifie
 [source,terminal]
 ----
 $ aws iam create-role \
-    --role-name <aws_iam_role_name> \ <1>
-    --assume-role-policy-document file://trust-policy.json <2>
+    --role-name <aws_iam_role_name> \
+    --assume-role-policy-document file://trust-policy.json
 ----
-<1> Replace `<aws_iam_role_name>` with the name of your IAM role, for example `pod-identity-test-role`.
-<2> References the `trust-policy.json` file that you created in the preceding step.
-+
+
+`--role-name`:: Replace `<aws_iam_role_name>` with the name of your IAM role, for example `pod-identity-test-role`.
+
+`--assume-role-policy-document file`:: References the `trust-policy.json` file that you created in the preceding step.
+
+
 .Example output
 [source,terminal]
 ----
@@ -82,10 +85,13 @@ Retain the ARN for the role in the output. The format of the role ARN is `arn:aw
 [source,terminal]
 ----
 $ aws iam attach-role-policy \
-    --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess \ <1>
-    --role-name <aws_iam_role_name> <2>
+    --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess \
+    --role-name <aws_iam_role_name>
 ----
-<1> The policy in this example adds read-only access permissions to the IAM role.
-<2> Replace `<aws_iam_role_name>` with the name of the IAM role that you created in the preceding step.
+
+`--policy-arn arn`:: The policy in this example adds read-only access permissions to the IAM role.
+
+`--role-name`:: Replace `<aws_iam_role_name>` with the name of the IAM role that you created in the preceding step.
+
 
 . Optional: Add custom attributes or a permissions boundary to the role. For more information, see link:https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html[Creating a role to delegate permissions to an AWS service] in the AWS documentation.
