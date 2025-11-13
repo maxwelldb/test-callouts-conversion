@@ -14,7 +14,8 @@ Second block (HAS CALLOUTS, needs conversion):
 
 [source,terminal]
 ----
-$ POLICY_ARN=$(aws iam list-policies) <1>
+$ POLICY_ARN=$(aws iam list-policies)
 ----
-<1> Replace with your policy name
+
+`POLICY_ARN`:: Replace with your policy name
 

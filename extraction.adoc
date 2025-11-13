@@ -5,9 +5,11 @@
 ----
 platform:
   aws:
-    region: <aws_region> <1>
-    hostedZone: <hosted_zone_id> <2>
+    region: <aws_region>
+    hostedZone: <hosted_zone_id>
 ----
-<1> Replace `<aws_region>` with the AWS region for your cluster
-<2> Replace `<hosted_zone_id>` with the Route 53 hosted zone identifier
+
+region:: Replace `<aws_region>` with the AWS region for your cluster
+
+hostedZone:: Replace `<hosted_zone_id>` with the Route 53 hosted zone identifier
 
