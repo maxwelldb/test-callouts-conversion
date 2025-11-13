@@ -1,0 +1,36 @@
+{
+  "timestamp": "2025-11-13T08:09:23.674833",
+  "target_directory": "/Users/max/Development/test-callouts-conversion-ocp",
+  "dry_run": false,
+  "statistics": {
+    "total_files_scanned": 7,
+    "files_with_source_blocks": 7,
+    "files_converted": {
+      "yaml": 1,
+      "json": 1,
+      "shell": 3
+    },
+    "files_manual_review": 3,
+    "files_skipped": {},
+    "files_with_errors": 0
+  },
+  "manual_review_files": {
+    "manual_ratio_mismatch": [
+      {
+        "file": "/Users/max/Development/test-callouts-conversion-ocp/example-machineset-ibm.adoc",
+        "reason": "Shared marker definition detected in source code."
+      },
+      {
+        "file": "/Users/max/Development/test-callouts-conversion-ocp/example-machineset-ibm.adoc",
+        "reason": "Duplicate definition marker found outside source block."
+      }
+    ],
+    "already_converted": [
+      {
+        "file": "/Users/max/Development/test-callouts-conversion-ocp/skipping_fps.adoc",
+        "reason": "File appears to already have definition lists"
+      }
+    ]
+  },
+  "errors": []
+}
